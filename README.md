@@ -4,3 +4,4 @@ Free Bangla/English scam-awareness checklist by Pocket Society. 60-second risk c
 - Educational only: a low score never proves a message is safe.
 - Run: open `index.html`. Test: `node test.js`.
 MIT licence. Founder: Shaimum Chowdhury (Pocket Society).
+More tools: https://problemsolver-web.github.io/pocket-tools/
