@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pocket Scam Shield — Check before you tap</title>
+<meta name="description" content="Free Bangla and English scam-awareness checklist. No account, no tracking, nothing you type leaves your phone.">
+<style>
+:root{--blue:#0650FE;--coral:#FF6B4A;--yellow:#FFC531;--ink:#101828}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fff}
+header{background:var(--blue);color:#fff;padding:40px 20px}main{max-width:760px;margin:auto;padding:24px 20px 60px}
+h1{margin:0 0 8px;font-size:2rem}.card{border:2px solid #e5e7eb;border-radius:16px;padding:20px;margin:18px 0}
+label{display:block;padding:12px;border:1px solid #e5e7eb;border-radius:12px;margin:10px 0;cursor:pointer}
+button{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:14px 24px;font-size:1rem;cursor:pointer}
+#result{font-size:1.1rem;font-weight:600}.warn{color:#b42318}.ok{color:#067647}.small{color:#475467;font-size:.92rem}
+.badge{display:inline-block;background:var(--yellow);border-radius:999px;padding:4px 12px;font-weight:700}
+</style></head><body>
+<header><span class="badge">Pocket Society</span><h1>Pocket Scam Shield</h1>
+<p>Check before you tap. / ট্যাপ করার আগে যাচাই করুন।</p></header>
+<main>
+<p>A free 60-second checklist for suspicious calls, messages, links and payment requests. <strong>Nothing you enter is sent anywhere</strong> — this page collects no data.</p>
+<div class="card"><h2>Tick anything that happened</h2><div id="qs"></div>
+<button id="check">Check my risk</button><p id="result" role="status"></p><div id="advice"></div></div>
+<div class="card"><h2>Three rules that stop most scams</h2><ol>
+<li><strong>Never share an OTP/PIN</strong> — no bank, bKash/Nagad agent or official will ever need it.</li>
+<li><strong>Urgency is the trick.</strong> "Account closes today, pay now" means stop and verify through the official app/number yourself.</li>
+<li><strong>Check the sender.</strong> Look-alike pages and numbers copy logos; open the official app directly instead of tapping links.</li></ol>
+<p class="small">Educational tool, not a guarantee: a low score does not prove a message is safe. When unsure, contact the organisation through its official channel.</p></div>
+</main><script>
+const QUESTIONS=[
+["otp","Someone asked for my OTP, PIN or password / কেউ OTP, PIN বা পাসওয়ার্ড চেয়েছে",3],
+["urgent","I was rushed: pay/act now or lose money/account / তাড়াহুড়া করানো হয়েছে",2],
+["link","I was sent a link to log in, claim a prize or verify / লিংকে ক্লিক করতে বলা হয়েছে",2],
+["prize","I 'won' something I never entered / না খেলেই পুরস্কার জিতেছি বলা হয়েছে",2],
+["sender","Sender number/page looks slightly different from the real one / প্রেরকের নাম্বার/পেজ সন্দেহজনক",2],
+["pay","I was asked to send money to a personal number to 'unlock' something / ব্যক্তিগত নাম্বারে টাকা পাঠাতে বলা হয়েছে",3],
+["secret","I was told not to tell family/bank / কাউকে না বলতে বলা হয়েছে",2]];
+function scoreRisk(ids){const m=Object.fromEntries(QUESTIONS.map(q=>[q[0],q[2]]));return ids.reduce((s,id)=>s+(m[id]||0),0)}
+function verdict(score){return score>=5?"high":score>=2?"medium":"low"}
+if(typeof document!=="undefined"){
+ const box=document.getElementById("qs");
+ QUESTIONS.forEach(([id,text])=>{const l=document.createElement("label");l.innerHTML=`<input type="checkbox" value="${id}"> ${text}`;box.appendChild(l)});
+ document.getElementById("check").onclick=()=>{
+  const ids=[...box.querySelectorAll("input:checked")].map(i=>i.value),s=scoreRisk(ids),v=verdict(s);
+  const r=document.getElementById("result"),a=document.getElementById("advice");
+  if(v==="high"){r.className="warn";r.textContent="🔴 High risk — stop now.";a.innerHTML="<p>Do not pay, tap or share codes. Call the organisation on its official number (from its app/card, not this message) and tell a family member.</p>"}
+  else if(v==="medium"){r.className="warn";r.textContent="🟠 Warning signs present.";a.innerHTML="<p>Pause. Verify through the official app or number you find yourself before doing anything.</p>"}
+  else{r.className="ok";r.textContent="🟢 No classic warning signs ticked.";a.innerHTML="<p>Still stay careful: never share OTP/PIN, and verify unexpected requests officially.</p>"}
+ };
+}
+if(typeof module!=="undefined")module.exports={scoreRisk,verdict,QUESTIONS};
+</script></body></html>
